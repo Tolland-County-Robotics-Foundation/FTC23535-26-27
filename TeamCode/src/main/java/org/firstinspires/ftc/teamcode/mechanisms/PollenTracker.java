@@ -24,6 +24,10 @@ public class PollenTracker {
     private int intakeInnerCounter = 0;
     private boolean outtakeCounter = false;
 
+    ElapsedTime outtakeTimer = new ElapsedTime();
+
+     double outtakeTime = outtakeTimer.milliseconds();
+
     public void init() {
         intake_Sensor_Outer = hardwareMap.get(DistanceSensor.class, "intake_sensor_edge");
         intake_Sensor_Inner = hardwareMap.get(DistanceSensor.class, "intake_sensor_inner");
@@ -63,7 +67,15 @@ public class PollenTracker {
                 outtakeCounter = true;
             }
             else {
-                outtakeCounter = false;
+                outtakeTimer.reset();
+                outtakeTimer.startTime();
+                outtakeTimer.milliseconds();
+
+                if (outtakeTime >= 3) {
+                    if (outtakeDist >= 5) {
+                        outtakeCounter = false;
+                    }
+                }
             }
         }
         telemetry.addData("Status", "Running");
