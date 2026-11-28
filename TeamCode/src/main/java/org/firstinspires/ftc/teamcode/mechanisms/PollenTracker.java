@@ -11,13 +11,21 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import com.qualcomm.robotcore.util.ElapsedTime;
 public class PollenTracker {
     Intake intake = new Intake();
-    private DistanceSensor intake_Sensor_Edge;
+    private DistanceSensor intake_Sensor_Outer;
     private DistanceSensor intake_Sensor_Inner;
     private DistanceSensor outtake_Sensor;
-    private int PollenStored = 0;
+
+    private double intakeOuterThreshold = 20;
+
+    private double intakeInnerThreshold = 20;
+    public int PollenStored = 0;
+
+    private int intakeOuterCounter = 0;
+    private int intakeInnerCounter = 0;
+    private boolean outtakeCounter = false;
 
     public void init() {
-        intake_Sensor_Edge = hardwareMap.get(DistanceSensor.class, "intake_sensor_edge");
+        intake_Sensor_Outer = hardwareMap.get(DistanceSensor.class, "intake_sensor_edge");
         intake_Sensor_Inner = hardwareMap.get(DistanceSensor.class, "intake_sensor_inner");
         outtake_Sensor = hardwareMap.get(DistanceSensor.class, "outtake_sensor");
 
@@ -27,61 +35,41 @@ public class PollenTracker {
 
     public void trackPollen() {
 
-        double intakeEdgeDist = intake_Sensor_Edge.getDistance(DistanceUnit.CM);
+        double intakeOuterDist = intake_Sensor_Outer.getDistance(DistanceUnit.CM);
         double intakeInnerDist = intake_Sensor_Inner.getDistance(DistanceUnit.CM);
         double outtakeDist = outtake_Sensor.getDistance(DistanceUnit.CM);
 
-
-        if (intakeEdgeDist < 7 && intakeInnerDist < 6) {
-            PollenStored++;
-            if (PollenStored > 3) {
-                intake.runOuttake();
+        if (intakeInnerCounter > intakeOuterCounter) {
+            if (intakeOuterDist < intakeOuterThreshold) {
+                intakeOuterCounter++;
+                PollenStored --;
+            }
+        } else if (intakeOuterCounter > intakeInnerCounter){
+            if (intakeInnerDist < intakeInnerThreshold) {
+                intakeInnerCounter++;
+                PollenStored++;
             }
         } else {
-            intakeDetecte;
-        }
-
-
-        if (outtakeDist < THRESHOLD_CM) {
-            if (!outtakeDetected) {
-                y_OuttakeCount++;
-                outtakeDetected = true;
+            if (intakeInnerDist < intakeInnerThreshold) {
+                intakeInnerCounter ++;
             }
-        } else {
-            outtakeDetected = false;
-        }
-
-
-        P_PollenStored = x_IntakeCount - y_OuttakeCount;
-
-
-        if (P_PollenStored < 0) {
-            P_PollenStored = 0;
-            x_IntakeCount = y_OuttakeCount;
-        }
-
-        if (gamepad1.right_trigger > 0.1) {
-
-            if (gamepad1.back) {
-                x_IntakeCount = 0;
-                y_OuttakeCount = 0;
-                P_PollenStored = 0;
+            else if (intakeOuterDist < intakeOuterThreshold) {
+                intakeOuterCounter ++;
             }
         }
-
+        if (outtakeCounter == false) {
+            if (outtakeDist < 5) {
+                PollenStored--;
+                outtakeCounter = true;
+            }
+            else {
+                outtakeCounter = false;
+            }
+        }
         telemetry.addData("Status", "Running");
-        telemetry.addData("Pollen Stored (P)", P_PollenStored + " / " + MAX_CAPACITY);
-        telemetry.addData("Total Intake (x)", x_IntakeCount);
-        telemetry.addData("Total Outtake (y)", y_OuttakeCount);
-        telemetry.addData("At Max Capacity", P_PollenStored >= MAX_CAPACITY ? "YES (STOPPED)" : "NO");
-        telemetry.addData("Intake Dist (cm)", "%.2f", intakeDist);
+        telemetry.addData("Outer Intake Dist (cm)", "%.2f", intakeOuterDist);
+        telemetry.addData("Inner Intake Dist (cm)", "%.2f", intakeInnerDist);
         telemetry.addData("Outtake Dist (cm)", "%.2f", outtakeDist);
         telemetry.update();
-        ElapsedTime myTimer = new ElapsedTime();
-        myTimer.reset();
-        while (opModeIsActive() && myTimer.seconds() < 0.5) {
-            telemetry.addData("Time Elapsed", myTimer.seconds());
-            telemetry.update();
-        }
     }
 }
