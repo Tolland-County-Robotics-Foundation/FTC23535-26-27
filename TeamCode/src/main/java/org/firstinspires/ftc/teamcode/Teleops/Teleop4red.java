@@ -50,13 +50,19 @@ public class Teleop4red extends LinearOpMode {
 
 
 
+
+
             if (gamepad2.right_bumper) {
                 intake.runOuttake();
                 Transfer.runTransferback();
             } else if (gamepad2.left_bumper) {
                 intake.runIntake();
             } else {
-                intake.stopIntake();
+                if (gamepad1.left_stick_y > 0.2) {
+                    intake.runIntakeAt(gamepad1.left_stick_y * 0.5);
+                } else {
+                    intake.stopIntake();
+                }
             }
 
             if(gamepad2.left_trigger > 0.2){
