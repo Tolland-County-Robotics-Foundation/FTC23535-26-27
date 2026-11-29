@@ -57,7 +57,7 @@ public class AutoAligntest extends LinearOpMode {
 
 
             telemetry.addData("target", autoAlign.target);
-            telemetry.addData("current position", limelightShooting.getAngleFromTage(teamcolor));
+            telemetry.addData("current position", limelightShooting.getAngleFromTag(teamcolor));
             telemetry.addData("power", autoAlign.power);
             telemetry.addLine("a = red, b = blue");
             telemetry.update();

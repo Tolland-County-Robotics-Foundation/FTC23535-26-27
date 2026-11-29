@@ -83,7 +83,7 @@ public class Launcher_TestV2 extends LinearOpMode {
             telemetry.addLine("Dpad up to increase RPM, Dpad down to decrease RPM");
             telemetry.addLine("Press a to switch to red, Press b to switch to blue");
             telemetry.addData("TeamColor", teamcolor);
-            telemetry.addData("Distance", limelightShooting.getDistanceFromTage(teamcolor));
+            telemetry.addData("Distance", limelightShooting.getDistanceFromTag(teamcolor));
             telemetry.addData("rpm", flywheel.flywheel.getVelocity() * (60.0/28.0));
             telemetry.addData("our RPM %", RPM);
             telemetry.setMsTransmissionInterval(50);

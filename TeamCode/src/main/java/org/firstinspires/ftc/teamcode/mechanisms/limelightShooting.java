@@ -32,7 +32,7 @@ public class limelightShooting {
         }
     }
 
-    public double getDistanceFromTage(String teamcolor) {
+    public double getDistanceFromTag(String teamcolor) {
         checkPipeline(teamcolor);
 
         LLResult LLResult = limeLight.getLatestResult();
@@ -48,7 +48,7 @@ public class limelightShooting {
         return distance;
     }
 
-    public double getAngleFromTage(String teamcolor) {
+    public double getAngleFromTag(String teamcolor) {
         checkPipeline(teamcolor);
 
         LLResult LLResult = limeLight.getLatestResult();
