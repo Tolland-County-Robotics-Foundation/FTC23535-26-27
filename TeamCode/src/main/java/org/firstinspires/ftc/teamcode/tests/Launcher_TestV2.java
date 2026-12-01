@@ -10,14 +10,14 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.mechanisms.Flywheel;
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.limelightShooting;
-import org.firstinspires.ftc.teamcode.mechanisms.transfer;
+import org.firstinspires.ftc.teamcode.mechanisms.Transfer;
 
 @TeleOp(name="Flywheel_TestV2", group="Linear OpMode")
 public class Launcher_TestV2 extends LinearOpMode {
 
     Flywheel flywheel = new Flywheel();
 
-    transfer Transfer = new transfer();
+    Transfer Transfer = new Transfer();
 
     Intake intake = new Intake();
 
@@ -53,7 +53,7 @@ public class Launcher_TestV2 extends LinearOpMode {
                 Transfer.runTransfer();
             } else if (gamepad1.left_bumper) {
                 intake.runOuttake();
-                Transfer.runTransferback();
+                Transfer.runTransferBack();
             } else {
                 intake.stopIntake();
                 Transfer.stopTransfer();

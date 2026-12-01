@@ -1,10 +1,8 @@
 package org.firstinspires.ftc.teamcode.mechanisms;
 
-import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-@Config
 public class AutoAlign {
 
     public static double kp = -0.1;
@@ -20,7 +18,7 @@ public class AutoAlign {
 
     limelightShooting limelightShooting = new limelightShooting();
 
-    MechanumDrive drivetrain = new MechanumDrive();
+    MecanumDrive drivetrain = new MecanumDrive();
 
     PIDF pidf = new PIDF();
 

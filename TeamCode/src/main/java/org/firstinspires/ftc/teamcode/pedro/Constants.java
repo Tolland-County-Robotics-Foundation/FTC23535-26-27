@@ -36,22 +36,19 @@ public class Constants {
         c.rightEncoderName.set("rr");
         c.strafeEncoderName.set("lr");
         c.imuName.set("imu");
-        c.imu.set(new RevHubIMU(
-                new RevHubOrientationOnRobot(
-                    RevHubOrientationOnRobot.LogoFacingDirection.UP,
-                    RevHubOrientationOnRobot.UsbFacingDirection.LEFT
-                )
-            )
-        );
-        c.leftPodY.set(4.634835318297407);
-        c.rightPodY.set(-4.491978611181955);
-        c.strafePodX.set(-4.256743575873553E-15);
-        c.forwardTicksToInches.set(0.0020125452089235192);
-        c.strafeTicksToInches.set(0.0020577343358159704);
-        c.turnTicksToRadians.set(0.0035921738400818567);
+        c.imu.set(new RevHubIMU(new RevHubOrientationOnRobot(
+                RevHubOrientationOnRobot.LogoFacingDirection.UP,
+                RevHubOrientationOnRobot.UsbFacingDirection.LEFT
+        )));
+        c.leftPodY.set(5.452638679751436);
+        c.rightPodY.set(6.11687334578708);
+        c.strafePodX.set(-1.4119731186586224);
+        c.forwardTicksToInches.set(0.0035732101833514125);
+        c.strafeTicksToInches.set(0.008419779265183135);
+        c.turnTicksToRadians.set(0.002649847297875867);
         c.leftEncoderDirection.set(Encoder.REVERSE);
         c.rightEncoderDirection.set(Encoder.REVERSE);
-        c.strafeEncoderDirection.set(Encoder.FORWARD);
+        c.strafeEncoderDirection.set(Encoder.REVERSE);
     });
 
     public static ForesightConfig foresightConfig = new ForesightConfig(
