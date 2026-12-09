@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.mechanisms.AutoAlign;
 import org.firstinspires.ftc.teamcode.mechanisms.Flywheel;
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
-import org.firstinspires.ftc.teamcode.mechanisms.MechanumDrive;
+import org.firstinspires.ftc.teamcode.mechanisms.MecanumDrive;
 import org.firstinspires.ftc.teamcode.mechanisms.limelightShooting;
 import org.firstinspires.ftc.teamcode.mechanisms.transfer;
 import org.firstinspires.ftc.teamcode.mechanisms.AutoAlign;
@@ -18,7 +18,7 @@ public class Teleop4blue extends LinearOpMode {
 
     AutoAlign autoAlign = new AutoAlign();
 
-    MechanumDrive drivetrain = new MechanumDrive();
+    MecanumDrive drivetrain = new MecanumDrive();
 
     Flywheel flywheel = new Flywheel();
 

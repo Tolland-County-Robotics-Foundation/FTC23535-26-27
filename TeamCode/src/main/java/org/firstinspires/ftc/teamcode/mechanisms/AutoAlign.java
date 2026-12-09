@@ -20,7 +20,7 @@ public class AutoAlign {
 
     limelightShooting limelightShooting = new limelightShooting();
 
-    MechanumDrive drivetrain = new MechanumDrive();
+    MecanumDrive drivetrain = new MecanumDrive();
 
     PIDF pidf = new PIDF();
 

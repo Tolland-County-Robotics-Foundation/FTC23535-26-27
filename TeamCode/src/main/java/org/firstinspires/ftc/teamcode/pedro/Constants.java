@@ -11,6 +11,8 @@ import com.pedropathing.math.Vector2D;
 import com.pedropathing.revhub.drivetrains.Mecanum;
 import com.pedropathing.revhub.drivetrains.MecanumConfig;
 import com.pedropathing.revhub.localizers.Encoder;
+import com.pedropathing.revhub.localizers.PinpointConfig;
+import com.pedropathing.revhub.localizers.PinpointLocalizer;
 import com.pedropathing.revhub.localizers.RevHubIMU;
 import com.pedropathing.revhub.localizers.ThreeWheelConfig;
 import com.pedropathing.revhub.localizers.ThreeWheelIMUConfig;
@@ -35,21 +37,20 @@ public class Constants {
                 c.manualBrakeMode.set(true);
             });
 
-    public static ThreeWheelConfig localizerConfig = new ThreeWheelConfig(c -> {
-        c.leftEncoderName.set("lf");
-        c.rightEncoderName.set("rr");
-        c.strafeEncoderName.set("lr");
+    public static PinpointConfig localizerConfig = new PinpointConfig(c -> {
+        //c.leftEncoderName.set("lf");
+        //c.rightEncoderName.set("rr");
+        //c.strafeEncoderName.set("lr");
 
-
-        c.leftPodY.set(2.5);
-        c.rightPodY.set(-2.5);
-        c.strafePodX.set(-0.25);
-        c.forwardTicksToInches.set(0.001996506);
-        c.strafeTicksToInches.set(0.002002252);
-        c.turnTicksToRadians.set(0.001999379);
-        c.leftEncoderDirection.set(Encoder.REVERSE);
-        c.rightEncoderDirection.set(Encoder.FORWARD);
-        c.strafeEncoderDirection.set(Encoder.FORWARD);
+        //c.leftPodY.set(2.5);
+        //c.rightPodY.set(-2.5);
+        //c.strafePodX.set(-0.25);
+        //c.forwardTicksToInches.set(0.001996506);
+        //c.strafeTicksToInches.set(0.002002252);
+        //c.turnTicksToRadians.set(0.001999379);
+        //c.leftEncoderDirection.set(Encoder.REVERSE);
+        //c.rightEncoderDirection.set(Encoder.FORWARD);
+        //c.strafeEncoderDirection.set(Encoder.FORWARD);
 
     });
 
@@ -83,7 +84,7 @@ public class Constants {
     public static Follower create(HardwareMap hardwareMap) {
         // return new Follower(Drivetrain, Localizer, Foresight);
         return new Follower(
-                new ThreeWheelLocalizer(hardwareMap, localizerConfig),
+                new PinpointLocalizer(hardwareMap, localizerConfig),
                 new Mecanum(hardwareMap, drivetrainConfig),
                 new Foresight(foresightConfig)
         );

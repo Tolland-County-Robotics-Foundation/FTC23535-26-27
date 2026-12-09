@@ -10,7 +10,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.mechanisms.AutoAlign;
-import org.firstinspires.ftc.teamcode.mechanisms.MechanumDrive;
+import org.firstinspires.ftc.teamcode.mechanisms.MecanumDrive;
 import org.firstinspires.ftc.teamcode.mechanisms.limelightShooting;
 
 @TeleOp(name="Auto Align test", group="Linear OpMode")
@@ -18,7 +18,7 @@ public class AutoAligntest extends LinearOpMode {
 
     AutoAlign autoAlign = new AutoAlign();
 
-    MechanumDrive drivetrain = new MechanumDrive();
+    MecanumDrive drivetrain = new MecanumDrive();
 
     limelightShooting limelightShooting = new limelightShooting();
 
