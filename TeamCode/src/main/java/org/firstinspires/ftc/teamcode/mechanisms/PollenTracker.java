@@ -1,87 +1,98 @@
 package org.firstinspires.ftc.teamcode.mechanisms;
 
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.gamepad1;
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.hardwareMap;
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
-
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DistanceSensor;
+import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
-import com.qualcomm.robotcore.util.ElapsedTime;
+
 public class PollenTracker {
-    Intake intake = new Intake();
     private DistanceSensor intake_Sensor_Outer;
     private DistanceSensor intake_Sensor_Inner;
     private DistanceSensor outtake_Sensor;
 
-    private double intakeOuterThreshold = 20;
+    public boolean outerActive = false;
+    public boolean innerActive = false;
+    public boolean outakeActive = false;
 
+    public double intakeOuterDist = 0;
+    public double intakeInnerDist = 0;
+    public double outtakeDist = 0;
+
+    private double intakeOuterThreshold = 20;
     private double intakeInnerThreshold = 20;
+    private double outakeThreshold = 20;
+
     public int PollenStored = 0;
 
-    private int intakeOuterCounter = 0;
-    private int intakeInnerCounter = 0;
+    private boolean outerFirst = false;
+    private boolean innerFirst = false;
+    private boolean intakeCounted = false;
     private boolean outtakeCounter = false;
 
-    ElapsedTime outtakeTimer = new ElapsedTime();
-
-     double outtakeTime = outtakeTimer.milliseconds();
-
-    public void init() {
-        intake_Sensor_Outer = hardwareMap.get(DistanceSensor.class, "intake_sensor_edge");
+    public void init(HardwareMap hardwareMap) {
+        intake_Sensor_Outer = hardwareMap.get(DistanceSensor.class, "intake_sensor_outer");
         intake_Sensor_Inner = hardwareMap.get(DistanceSensor.class, "intake_sensor_inner");
         outtake_Sensor = hardwareMap.get(DistanceSensor.class, "outtake_sensor");
-
-        telemetry.addData("Status", "Initialized");
-        telemetry.update();
     }
 
-    public void trackPollen() {
+    public double trackPollen() {
 
-        double intakeOuterDist = intake_Sensor_Outer.getDistance(DistanceUnit.CM);
-        double intakeInnerDist = intake_Sensor_Inner.getDistance(DistanceUnit.CM);
-        double outtakeDist = outtake_Sensor.getDistance(DistanceUnit.CM);
+        intakeOuterDist = intake_Sensor_Outer.getDistance(DistanceUnit.CM);
+        intakeInnerDist = intake_Sensor_Inner.getDistance(DistanceUnit.CM);
+        outtakeDist = outtake_Sensor.getDistance(DistanceUnit.CM);
 
-        if (intakeInnerCounter > intakeOuterCounter) {
-            if (intakeOuterDist < intakeOuterThreshold) {
-                intakeOuterCounter++;
-                PollenStored --;
-            }
-        } else if (intakeOuterCounter > intakeInnerCounter){
-            if (intakeInnerDist < intakeInnerThreshold) {
-                intakeInnerCounter++;
-                PollenStored++;
-            }
+        //Checks if the sensors are triggered
+        if (intakeOuterDist < intakeOuterThreshold) {
+            outerActive = true;
         } else {
-            if (intakeInnerDist < intakeInnerThreshold) {
-                intakeInnerCounter ++;
-            }
-            else if (intakeOuterDist < intakeOuterThreshold) {
-                intakeOuterCounter ++;
-            }
+            outerActive = false;
         }
-        if (outtakeCounter == false) {
-            if (outtakeDist < 5) {
-                PollenStored--;
-                outtakeCounter = true;
-            }
-            else {
-                outtakeTimer.reset();
-                outtakeTimer.startTime();
-                outtakeTimer.milliseconds();
+        if (intakeInnerDist < intakeInnerThreshold) {
+            innerActive = true;
+        } else {
+            innerActive = false;
+        }
+        if (outtakeDist < outakeThreshold) {
+            outakeActive = true;
+        } else {
+            outakeActive = false;
+        }
 
-                if (outtakeTime >= 3) {
-                    if (outtakeDist >= 5) {
-                        outtakeCounter = false;
-                    }
-                }
+        //this just remembers which was triggered first
+        if (outerActive && !innerFirst) {
+            outerFirst = true;
+        }
+        if (innerActive && !outerFirst) {
+            innerFirst = true;
+        }
+
+        //Checks if pollen is being intake or outtake, and +/- 1 to PollenStored
+        if (!intakeCounted) {
+            if (outerFirst && innerActive) {
+                PollenStored++;
+                intakeCounted = true;
+            } else if (innerFirst && outerActive) {
+                PollenStored--;
+                intakeCounted = true;
             }
         }
-        telemetry.addData("Status", "Running");
-        telemetry.addData("Outer Intake Dist (cm)", "%.2f", intakeOuterDist);
-        telemetry.addData("Inner Intake Dist (cm)", "%.2f", intakeInnerDist);
-        telemetry.addData("Outtake Dist (cm)", "%.2f", outtakeDist);
-        telemetry.update();
+
+        //resets the counters if the sensors are not being triggered
+        if (!outerActive && !innerActive) {
+            outerFirst = false;
+            innerFirst = false;
+            intakeCounted = false;
+        }
+
+        //subtracts pollen once pollen passes the sensor
+        if (outakeActive) {
+            outtakeCounter = true;
+        }
+        if (outtakeCounter && !outakeActive) {
+            PollenStored--;
+            outtakeCounter = false;
+        }
+
+        return PollenStored;
     }
 }
