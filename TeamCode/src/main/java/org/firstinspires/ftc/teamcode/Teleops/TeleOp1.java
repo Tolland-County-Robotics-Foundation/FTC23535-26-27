@@ -17,7 +17,7 @@ public class TeleOp1 extends LinearOpMode {
     @Override
     public void runOpMode() {
         //Initializes the motors in our Method aka function
-        drivetrain.init(hardwareMap, 1);
+        drivetrain.init(hardwareMap, 3);
 
         waitForStart();
 
