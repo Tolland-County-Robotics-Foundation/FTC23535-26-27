@@ -10,6 +10,8 @@ import org.firstinspires.ftc.teamcode.mechanisms.PollenTracker;
 public class LedLightTest extends LinearOpMode {
     LedLights ledLights = new LedLights();
 
+    String teamcolor = "red";
+
     @Override
     public void runOpMode() {
         ledLights.init(hardwareMap);
@@ -17,7 +19,7 @@ public class LedLightTest extends LinearOpMode {
         waitForStart();
 
         while (opModeIsActive()) {
-            ledLights.runLEDs();
+            ledLights.runLEDs(teamcolor);
 
             telemetry.addData("Status", "Running");
             telemetry.addData("Connection Info", ledLights.LedStrip.getConnectionInfo());

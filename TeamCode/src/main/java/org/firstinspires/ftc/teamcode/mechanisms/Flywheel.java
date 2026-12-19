@@ -58,14 +58,10 @@ public class Flywheel {
 
     }
 
-    public void runflywheel(double targets){
-        runflywheel(targets, targets * 0.55);
-    }
-
     public void runflywheelwithcamera(String teamcolor){
-        double distance = limelightShooting.getDistanceFromTag(teamcolor);
+        double distance = limelightShooting.getDistanceFromTag(teamcolor, false);
 
-        double angle = limelightShooting.getAngleFromTag(teamcolor);
+        double angle = limelightShooting.getAngleFromTag(teamcolor, false);
 
         if (distance > 0) {
             target = (-0.421233 * distance) + (9.619907 * angle) + 1927.82603;

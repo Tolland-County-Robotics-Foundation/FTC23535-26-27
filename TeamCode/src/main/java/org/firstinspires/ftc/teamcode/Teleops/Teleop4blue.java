@@ -84,7 +84,7 @@ public class Teleop4blue extends LinearOpMode {
 
 
 
-            telemetry.addData("Distance", limelightShooting.getDistanceFromTag(teamcolor));
+            telemetry.addData("Distance", limelightShooting.getDistanceFromTag(teamcolor, true));
             telemetry.addData("target", flywheel.target);
             telemetry.addData("trigger",gamepad1.left_trigger);
             telemetry.addData("rpm", flywheel.RPM);

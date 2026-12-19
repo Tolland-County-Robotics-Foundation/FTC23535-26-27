@@ -27,7 +27,7 @@ public class Hood {
     }
 
     public void aimhood(String teamcolor) {
-        double distance = limelightShooting.getDistanceFromTag(teamcolor);
+        double distance = limelightShooting.getDistanceFromTag(teamcolor, false);
         if (distance > 0) {
             target = 1785 * Math.exp(2.58e-3 * distance);
         }

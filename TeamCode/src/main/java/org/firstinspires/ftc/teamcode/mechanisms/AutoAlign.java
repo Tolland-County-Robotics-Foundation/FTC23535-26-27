@@ -34,7 +34,7 @@ public class AutoAlign {
 
     public void Align (String teamcolor) {
 
-        currentposition = limelightShooting.getAngleFromTag(teamcolor);
+        currentposition = limelightShooting.getAngleFromTag(teamcolor, false);
 
         if (currentposition != 0) {
             power = pidf.CALCULATE(kp, ki, kd, target, currentposition, ks,ka,kv);

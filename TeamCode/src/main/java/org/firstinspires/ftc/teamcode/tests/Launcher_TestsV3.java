@@ -92,12 +92,12 @@ public class Launcher_TestsV3 extends LinearOpMode {
             telemetry.addLine("Dpad up/down to adjust flywheel RPM, Dpad right/left to adjust backwheels RPM");
             telemetry.addLine("Press a to switch to red, Press b to switch to blue");
             telemetry.addData("TeamColor", teamcolor);
-            telemetry.addData("Distance", limelightShooting.getDistanceFromTag(teamcolor));
+            telemetry.addData("Distance", limelightShooting.getDistanceFromTag(teamcolor, true));
             telemetry.addData("rpm", flywheel.flywheel.getVelocity() * (60.0/28.0));
             telemetry.addData("target RPM", RPM);
             telemetry.addData("Backwheels RPM", flywheel.backwheelsRPM);
             telemetry.addData("Backwheels Target", flywheel.backwheelsTarget);
-            telemetry.addData("Camera Offset", limelightShooting.getAngleFromTag(teamcolor));
+            telemetry.addData("Camera Offset", limelightShooting.getAngleFromTag(teamcolor, true));
             telemetry.addData("kp", Flywheel.kp);
             telemetry.addData("ki", Flywheel.ki);
             telemetry.addData("kd", Flywheel.kd);
