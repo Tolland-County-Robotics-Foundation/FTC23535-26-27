@@ -24,7 +24,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.limelightShooting;
 import org.firstinspires.ftc.teamcode.mechanisms.transfer;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "AutoPath", group = "Autonomous")
+@Autonomous(name = "BlueAllianceAuto1", group = "Autonomous")
 public class BlueAllianceAuto1 extends LinearOpMode {
     Intake intake = new Intake();
     limelightShooting limelightShooting = new limelightShooting();
@@ -36,7 +36,7 @@ public class BlueAllianceAuto1 extends LinearOpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(81.2967, 132.5035, 90);
-    private final Pose path1 = poseFactory.of(132.2995, 131.1341, 90);
+    private final Pose path1 = poseFactory.of(132.2995, 126.1341, 90);
     private final Pose path1Control1 = poseFactory.of(135.2177, 84.6355, 0);
     private final Pose point2Start = poseFactory.of(132.2995, 131.1341, 90);
     private final Pose point2 = poseFactory.of(81.8562, 118.4422, 90);
@@ -62,6 +62,10 @@ public class BlueAllianceAuto1 extends LinearOpMode {
                 conditional(
                         () -> limelightShooting.isTagSeen(TeamColor),
                         sequential(
+                                waitMs(3000),
+                                follow(follower, pathLazy())
+                        ),
+                        sequential(
                                 follow(follower, path3()),
                                 waitMs(3000),
                                 follow(follower, path4()),
@@ -69,10 +73,6 @@ public class BlueAllianceAuto1 extends LinearOpMode {
                                 follow(follower, path5()),
                                 waitMs(3000),
                                 follow(follower, path6())
-                        ),
-                        sequential(
-                                waitMs(3000),
-                                follow(follower, pathLazy())
                         )
                 )
         );
@@ -85,6 +85,14 @@ public class BlueAllianceAuto1 extends LinearOpMode {
         follower.setPose(start);
         follower.update();
 
+        intake.init(hardwareMap);
+
+        transfer.init(hardwareMap);
+
+        flywheel.init(hardwareMap);
+
+        limelightShooting.init(hardwareMap);
+
         waitForStart();
         schedule(autoRoutine());
 
@@ -96,17 +104,25 @@ public class BlueAllianceAuto1 extends LinearOpMode {
                 flywheel.runflywheelwithcamera(TeamColor);
                 if (flywheel.target > 0 && Math.abs(flywheel.RPM - flywheel.target) <= 100) {
                     transfer.runTransfer();
-                }
-                else {
+                } else {
                     transfer.stopTransfer();
                 }
             }
-            
+
             if (follower.currentPath() == path1() && !follower.isBusy()) {
                 intake.runIntake();
             }
 
             if (limelightShooting.isTagSeen(TeamColor)) {
+                flywheel.runflywheelwithcamera(TeamColor);
+                if (flywheel.target > 0 && Math.abs(flywheel.RPM - flywheel.target) <= 100) {
+                    transfer.runTransfer();
+                } else {
+                    transfer.stopTransfer();
+                }
+            } else {
+                if (follower.currentPath() == path2() && !follower.isBusy()) {
+                }
                 if ((follower.currentPath() == path3() || follower.currentPath() == path5()) && !follower.isBusy()) {
                     flywheel.runflywheelwithcamera(TeamColor);
                     if (flywheel.target > 0 && Math.abs(flywheel.RPM - flywheel.target) <= 100) {
@@ -117,16 +133,6 @@ public class BlueAllianceAuto1 extends LinearOpMode {
                 }
                 if (follower.currentPath() == path4() && !follower.isBusy()) {
                     intake.runIntake();
-                }
-            }
-            else {
-                if (follower.currentPath() == path2() && !follower.isBusy()) {
-                    flywheel.runflywheelwithcamera(TeamColor);
-                    if (flywheel.target > 0 && Math.abs(flywheel.RPM - flywheel.target) <= 100) {
-                        transfer.runTransfer();
-                    } else {
-                        transfer.stopTransfer();
-                    }
                 }
             }
 
