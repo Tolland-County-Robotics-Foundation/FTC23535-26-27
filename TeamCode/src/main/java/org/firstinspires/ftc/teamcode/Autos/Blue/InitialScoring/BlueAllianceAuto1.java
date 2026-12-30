@@ -48,7 +48,7 @@ public class BlueAllianceAuto1 extends LinearOpMode {
     private final Pose point6Start = poseFactory.of(81.6912, 20.1103, 270);
     private final Pose point6 = poseFactory.of(127.6796, 22.0487, 0);
     private final Pose pointLazyStart = poseFactory.of(81.8562, 118.4422, 90);
-    private final Pose pointLazy = poseFactory.of(132.2922, 52.7991, 0);
+    private final Pose pointLazy = poseFactory.of(132.2922, 52.7991, 90);
     private final Pose pointLazyControl1 = poseFactory.of(134.8695, 106.7808, 0);
 
     // Autonomous routine
