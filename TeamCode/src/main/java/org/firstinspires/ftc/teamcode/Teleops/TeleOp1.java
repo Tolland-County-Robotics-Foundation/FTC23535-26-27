@@ -38,7 +38,7 @@ public class TeleOp1 extends LinearOpMode {
 
 
             //runs our movement method with our gamepad parameters
-            drivetrain.Drive(gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
+            drivetrain.DriverOrientedDrive(gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
 
 
         }

@@ -26,9 +26,9 @@ public class LedLights {
     public void init(HardwareMap hardwareMap) {
         LedStrip = hardwareMap.get(RevBlinkinLedDriver.class, "ledStrip");
 
-        pollenTracker.init(hardwareMap);
+        //pollenTracker.init(hardwareMap);
 
-        limelight.init(hardwareMap);
+        //limelight.init(hardwareMap);
 
         LedStrip.setPattern(RevBlinkinLedDriver.BlinkinPattern.WHITE);
         currentlight = "white";
@@ -97,6 +97,22 @@ public class LedLights {
                 LedStrip.setPattern(RevBlinkinLedDriver.BlinkinPattern.BLUE);
                 currentlight = "blue";
             }
+        }
+    }
+
+    public void runLEDsChooseColor(String color) {
+        if (color.equals("red")) {
+            LedStrip.setPattern(RevBlinkinLedDriver.BlinkinPattern.RED);
+            currentlight = "red";
+        } else if (color.equals("blue")) {
+            LedStrip.setPattern(RevBlinkinLedDriver.BlinkinPattern.BLUE);
+            currentlight = "blue";
+        } else if (color.equals("green")) {
+            LedStrip.setPattern(RevBlinkinLedDriver.BlinkinPattern.GREEN);
+            currentlight = "green";
+        } else {
+            LedStrip.setPattern(RevBlinkinLedDriver.BlinkinPattern.WHITE);
+            currentlight = "white";
         }
     }
 
