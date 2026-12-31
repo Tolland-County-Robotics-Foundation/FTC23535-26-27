@@ -1,6 +1,5 @@
-package org.firstinspires.ftc.teamcode.Autos.Blue.InitialScoring;
+package org.firstinspires.ftc.teamcode.Autos.Blue.Aggressive;
 
-import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
@@ -13,7 +12,6 @@ import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
-import static com.sun.tools.doclint.Entity.or;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -24,8 +22,8 @@ import org.firstinspires.ftc.teamcode.mechanisms.limelightShooting;
 import org.firstinspires.ftc.teamcode.mechanisms.transfer;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "BlueAllianceAuto1", group = "Autonomous")
-public class BlueAllianceAuto1 extends LinearOpMode {
+@Autonomous(name = "BlueAllianceAuto1Master", group = "Autonomous")
+public class BlueAllianceAuto1Master extends LinearOpMode {
     Intake intake = new Intake();
     limelightShooting limelightShooting = new limelightShooting();
     Flywheel flywheel = new Flywheel();
@@ -40,16 +38,16 @@ public class BlueAllianceAuto1 extends LinearOpMode {
     private final Pose path1Control1 = poseFactory.of(135.2177, 84.6355, 0);
     private final Pose point2Start = poseFactory.of(132.2995, 131.1341, 90);
     private final Pose point2 = poseFactory.of(81.8562, 118.4422, 90);
-    private final Pose point3Start = poseFactory.of(81.8562, 118.4422, 90);
-    private final Pose point3 = poseFactory.of(81.8445, 16.7056, 270);
-    private final Pose point4 = poseFactory.of(94.9174, 10.281, 270);
+    private final Pose point3Start = poseFactory.of(81.8562, 118.4422, 270);
+    private final Pose point3 = poseFactory.of(81.8445, 21.7056, 270);
+    private final Pose point4 = poseFactory.of(94.9174, 12.281, 270);
     private final Pose point4Control1 = poseFactory.of(94.2706, 21.0173, 0);
     private final Pose point5 = poseFactory.of(81.6912, 20.1103, 270);
     private final Pose point6Start = poseFactory.of(81.6912, 20.1103, 270);
     private final Pose point6 = poseFactory.of(127.6796, 22.0487, 0);
     private final Pose pointLazyStart = poseFactory.of(81.8562, 118.4422, 90);
-    private final Pose pointLazy = poseFactory.of(132.2922, 52.7991, 90);
-    private final Pose pointLazyControl1 = poseFactory.of(134.8695, 106.7808, 0);
+    private final Pose pointLazy = poseFactory.of(126.5578, 51.5249, 0);
+    private final Pose pointLazyControl1 = poseFactory.of(123.8256, 104.6569, 0);
 
     // Autonomous routine
     public Command autoRoutine() {

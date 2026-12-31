@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Autos.Red.TeammateScores;
+package org.firstinspires.ftc.teamcode.Autos.Red.Passive;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;

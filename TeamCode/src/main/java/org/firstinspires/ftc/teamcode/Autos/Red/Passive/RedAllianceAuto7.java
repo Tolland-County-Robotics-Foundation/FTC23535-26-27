@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Autos.Blue.TeammateScores;
+package org.firstinspires.ftc.teamcode.Autos.Red.Passive;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
@@ -19,7 +19,7 @@ import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
 @Autonomous
-public class BlueAllianceAuto9 extends OpMode {
+public class RedAllianceAuto7 extends OpMode {
     Intake intake = new Intake();
     private Follower follower;
     private final PoseFactory p = PoseFactory.degrees();
