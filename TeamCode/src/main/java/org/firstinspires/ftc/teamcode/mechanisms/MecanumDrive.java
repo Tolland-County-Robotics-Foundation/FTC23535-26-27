@@ -58,8 +58,8 @@ public class MecanumDrive {
         } else if (robot == 3) {
             imu = hardwareMap.get(IMU.class, "imu");
             IMU.Parameters parameters = new IMU.Parameters(new RevHubOrientationOnRobot(
-                    RevHubOrientationOnRobot.LogoFacingDirection.UP,
-                    RevHubOrientationOnRobot.UsbFacingDirection.RIGHT
+                    RevHubOrientationOnRobot.LogoFacingDirection.BACKWARD,
+                    RevHubOrientationOnRobot.UsbFacingDirection.LEFT
             ));
             imu.initialize(parameters);
             imu.resetYaw();
@@ -67,7 +67,7 @@ public class MecanumDrive {
             backLeft.setDirection(DcMotor.Direction.REVERSE);
             frontLeft.setDirection(DcMotor.Direction.FORWARD);
             backRight.setDirection(DcMotor.Direction.REVERSE);
-            frontRight.setDirection(DcMotor.Direction.FORWARD);
+            frontRight.setDirection(DcMotor.Direction.REVERSE);
         }
 
     }
@@ -75,7 +75,7 @@ public class MecanumDrive {
     public void FieldCentricDrive(double drive, double strafe, double turn) {
 
 
-        //Driving sideways usualdrive takes more power than driving forwards
+        //Driving sideways usual drive takes more power than driving forwards
         strafe = strafe * 1.25;
 
         double SpeedMultiplier = 0.85;
@@ -127,6 +127,16 @@ public class MecanumDrive {
         frontRight.setPower(frPower);
         backLeft.setPower(blPower);
         backRight.setPower(brPower);
+    }
+    public void DriverOrientedDrive(double drive, double strafe, double turn) {
+        double heading = imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES);
+
+        // If robot turned around past 90° / -90° flip strafe
+        if (Math.abs(heading) > 120) {
+            strafe = -strafe;
+        }
+
+        Drive(drive, strafe, turn);
     }
 
 }
